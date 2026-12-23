@@ -119,15 +119,16 @@ window.addEventListener('scroll', () => {
 
 // Counter animation for stats
 function animateCounter(element, target, duration = 2000) {
+    const suffix = element.textContent.replace(/^\d+/, ''); // keep the "th" in "12th"
     let current = 0;
     const increment = target / (duration / 16);
     const timer = setInterval(() => {
         current += increment;
         if (current >= target) {
-            element.textContent = target;
+            element.textContent = target + suffix;
             clearInterval(timer);
         } else {
-            element.textContent = Math.floor(current);
+            element.textContent = Math.floor(current) + suffix;
         }
     }, 16);
 }
@@ -152,13 +153,3 @@ const statsObserver = new IntersectionObserver((entries) => {
 if (stats.length > 0) {
     statsObserver.observe(stats[0].closest('.about-stats'));
 }
-
-// Prevent default form submission if no backend is set
-document.addEventListener('DOMContentLoaded', () => {
-    console.log('Portfolio website loaded successfully!');
-    console.log('Remember to:');
-    console.log('1. Update your personal information');
-    console.log('2. Add your project details');
-    console.log('3. Configure email service for contact form');
-    console.log('4. Deploy to a hosting service');
-});

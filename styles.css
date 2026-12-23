@@ -1043,3 +1043,8 @@ section {
     66% { transform: translate(-20px, 20px) scale(0.9); }
     100% { transform: translate(0, 0) scale(1); }
 }
+
+/* Bullets stay left-aligned in timeline cards on the left side */
+.timeline-content .responsibilities {
+    text-align: left;
+}
